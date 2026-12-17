@@ -1,3 +1,8 @@
+---
+title: "Trade data format and timestamps"
+description: "Map trades to the Strata data contract. Keep ticks and lots exact, distinguish event time from receipt time and track revisions by trade ID."
+---
+
 # Trade contract
 
 Keep exact integers as decimal strings, including prices in ticks, quantities in lots and Unix nanosecond timestamps. Converting a rounded JavaScript number back to a string cannot recover lost digits.

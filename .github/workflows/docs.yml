@@ -13,6 +13,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.indexnow.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -22,6 +24,13 @@ jobs:
           python-version: '3.12'
       - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements.txt'
       - run: python build.py
+      - name: Prepare project verification and compare public pages
+        id: indexnow
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Sigma-Tribe/strata-sdk'
+        continue-on-error: true
+        env:
+          STRATA_INDEXNOW_KEY: ${{ secrets.STRATA_INDEXNOW_KEY }}
+        run: python -m tools.indexnow prepare
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -44,3 +53,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  notify:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed != '' && needs.build.outputs.changed != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Notify IndexNow of changed public pages
+        continue-on-error: true
+        env:
+          STRATA_INDEXNOW_KEY: ${{ secrets.STRATA_INDEXNOW_KEY }}
+          CHANGED_PAGES: ${{ needs.build.outputs.changed }}
+        run: python3 -m tools.indexnow notify

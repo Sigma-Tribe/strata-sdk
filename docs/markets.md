@@ -1,3 +1,8 @@
+---
+title: "Price ticks and lot sizes across five markets"
+description: "Convert quoted prices and quantities to integer ticks and lots for futures, equities, options, crypto and prediction markets with worked examples."
+---
+
 # Markets and units
 
 A price level groups trades at the same tick. Before combining records, choose a price grid and a quantity unit for the stream. The same printed quantity can mean shares in one stream and contracts in another.

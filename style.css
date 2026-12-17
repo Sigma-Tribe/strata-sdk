@@ -651,6 +651,14 @@ details p {
 .developer {
   align-items: start;
 }
+.anatomy p a,
+.developer p a,
+.demo noscript a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #8796a3;
+  text-underline-offset: 0.2em;
+}
 .developer p {
   margin-top: 0;
 }

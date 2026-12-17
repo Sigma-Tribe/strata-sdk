@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Strata candlesticks. Read executed volume at each price, compare trading patterns and replay synthetic market activity. Includes the Strata charting SDK guide.">
-  <title>Strata — See inside every candle</title>
+  <meta name="description" content="See inside every candle. Compare candlesticks and footprint charts, inspect volume at each price and replay synthetic trades across five markets.">
+  <title>Strata | Interactive footprint charts and candlestick SDK</title>
+  <link rel="canonical" href="https://sigma-tribe.github.io/strata-sdk/">
+  <noscript><style>
+    .demo .tools, .demo .graph, .demo .legend, .market-band, .inspection { display: none; }
+    .anatomy { display: block; }
+    .demo noscript svg { width: 100%; }
+  </style></noscript>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./chart.js"></script>
@@ -50,7 +56,12 @@
         <div id="key"><span class="sell">Sell-initiated</span><span class="buy">Buy-initiated</span></div>
         <button id="replay" type="button"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg><span>Replay</span></button>
       </div>
-      <noscript>Enable JavaScript to explore the chart, or read the <a href="./docs/">static guide</a>.</noscript>
+      <noscript>
+        <svg viewBox="530 0 710 480" role="img" aria-label="A synthetic ES footprint chart with sell volume to the left and buy volume to the right">
+          <image href="./strata.svg" width="1240" height="480"/>
+        </svg>
+        <p><a href="./docs/reading/">Learn how to read a footprint chart</a> or enable JavaScript to replay trades.</p>
+      </noscript>
     </section>
   </div>
   <div class="market-band">
@@ -65,7 +76,7 @@
   <section class="wrap anatomy" id="anatomy">
     <div class="explain">
       <h2>Anatomy of a <br>Strata candle</h2>
-      <p>Select a candle to magnify its volume profile. Follow the same trades through each view below.</p>
+      <p>Select a candle to magnify its volume profile. <a href="./docs/reading/">Learn how to read a footprint chart</a>.</p>
       <div id="chapters">
         <details name="layers" data-layer="price"><summary>Price and direction</summary><p>The wick spans the low and high. A hollow body closes above its open. A filled body closes below it. A line marks an unchanged close.</p></details>
         <details name="layers" data-layer="volume" open><summary>Volume at each price</summary><p>Orange bars extend left for sell-initiated trades. Blue bars extend right for buy-initiated trades. Select a row to see the trades behind its totals.</p></details>
@@ -89,13 +100,23 @@
     <div class="wrap">
       <h2>Same prices. Different trades.</h2>
       <p>All three minutes opened at 1.00, hit 1.06 and 0.98, then closed at 1.04. Look at how much traded at the high.</p>
-      <div class="triptych" id="comparison"></div>
+      <div class="triptych" id="comparison">
+        <figure data-volumes="0 0 0 6 0 1">
+          <figcaption><h3>1 unit at the high</h3><p>A single unit reached 1.06 before the price moved lower.</p></figcaption>
+        </figure>
+        <figure data-volumes="18 20 22 29 24 19">
+          <figcaption><h3>19 units at the high</h3><p>Buyers initiated trades at six successive price levels.</p></figcaption>
+        </figure>
+        <figure data-volumes="0 0 0 6 0 59">
+          <figcaption><h3>59 units at the high</h3><p>Three trades at 1.06 carried 18, 20 and 21 units.</p></figcaption>
+        </figure>
+      </div>
       <p class="note">Synthetic examples on one volume scale. A diamond marks an unknown initiator.</p>
     </div>
   </section>
   <section class="wrap developer">
     <h2>Build with Strata</h2>
-    <div><p>The SDK guide walks through your first chart, provider data and corrections that arrive after a candle closes.</p>
+    <div><p>Build <a href="./docs/quickstart/">your first chart</a>, connect a <a href="./docs/providers/">market data provider</a> and <a href="./docs/replay/">replay a trade correction</a> after a candle closes.</p>
     <a class="btn primary" href="./docs/">Open documentation <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
   </section>
 </main>

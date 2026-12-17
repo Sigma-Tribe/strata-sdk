@@ -1,3 +1,8 @@
+---
+title: "Market data adapters and subscriptions"
+description: "Connect Databento, Kraken, Kalshi or Coinbase data to Strata. See which records each adapter accepts and how to subscribe to normalized trades."
+---
+
 # Provider adapters
 
 [Choose a market and unit](markets.md) before you create a stream. Your application owns authentication, transport and reconnection. Keep provider secrets on your server. The SDK accepts decoded records and normalizes them against a contract for one stream.

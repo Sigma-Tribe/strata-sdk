@@ -1,3 +1,8 @@
+---
+title: "Market replay and trade corrections"
+description: "Replay a trade before and after a correction. See how a shift from seven contracts to four changes a candle, and learn how to remove a trade."
+---
+
 # Replay and corrections
 
 Continue the [quickstart](quickstart.md) with a correction that arrives one second later. The new revision replaces the original quantity. Move the receipt cursor backward to recover the earlier view.

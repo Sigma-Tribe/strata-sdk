@@ -470,37 +470,19 @@
   choose(5)
 
   // Three invented minutes share one OHLC outline and one horizontal scale.
-  const examples = [
-    ['1 unit at the high', 'A single unit reached 1.06 before the price moved lower.', [0, 0, 0, 6, 0, 1]],
-    [
-      '19 units at the high',
-      'Buyers initiated trades at six successive price levels.',
-      [18, 20, 22, 29, 24, 19],
-    ],
-    ['59 units at the high', 'Three trades at 1.06 carried 18, 20 and 21 units.', [0, 0, 0, 6, 0, 59]],
-  ]
-  $('#comparison').innerHTML = examples
-    .map(([title, copy, volumes]) => {
-      const y = (p) => 25 + (106 - p) * 22
-      let shape = ''
-      for (let p = 98; p <= 106; p++) {
-        const n = volumes[p - 101] || 0
-        shape += rect(32, y(p), 236, 1, '#dbe1e5')
-        if (n) shape += rect(129, y(p) - 7, n * 2, 14, buy) + text(136 + n * 2, y(p), n, 13, buy, 'start')
-      }
-      shape += rect(99, y(98) - 7, 12, 14, sell) + text(92, y(98), '6', 13, sell, 'end')
-      shape += silhouette(120, y, { open: 100, close: 104, high: 106, low: 98 }, 11)
-      shape += '<path d="M120 150l7 7-7 7-7-7z" fill="#4a5a69"/>' + text(106, 157, '4', 13, sub, 'end')
-      for (const p of [98, 100, 104, 106]) shape += text(2, y(p), (p / 100).toFixed(2), 12, sub, 'start')
-      return (
-        '<figure>' +
-        svg(278, 226, shape) +
-        '<figcaption><h3>' +
-        title +
-        '</h3><p>' +
-        copy +
-        '</p></figcaption></figure>'
-      )
-    })
-    .join('')
+  for (const figure of all('#comparison figure')) {
+    const volumes = figure.dataset.volumes.split(' ').map(Number)
+    const y = (p) => 25 + (106 - p) * 22
+    let shape = ''
+    for (let p = 98; p <= 106; p++) {
+      const n = volumes[p - 101] || 0
+      shape += rect(32, y(p), 236, 1, '#dbe1e5')
+      if (n) shape += rect(129, y(p) - 7, n * 2, 14, buy) + text(136 + n * 2, y(p), n, 13, buy, 'start')
+    }
+    shape += rect(99, y(98) - 7, 12, 14, sell) + text(92, y(98), '6', 13, sell, 'end')
+    shape += silhouette(120, y, { open: 100, close: 104, high: 106, low: 98 }, 11)
+    shape += '<path d="M120 150l7 7-7 7-7-7z" fill="#4a5a69"/>' + text(106, 157, '4', 13, sub, 'end')
+    for (const p of [98, 100, 104, 106]) shape += text(2, y(p), (p / 100).toFixed(2), 12, sub, 'start')
+    figure.insertAdjacentHTML('afterbegin', svg(278, 226, shape))
+  }
 })()

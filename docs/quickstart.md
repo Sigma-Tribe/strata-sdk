@@ -1,3 +1,8 @@
+---
+title: "Build your first footprint chart in TypeScript"
+description: "Mount the Strata Charts SDK in a browser, draw a one-minute ES candle from a synthetic trade and verify its price in ticks."
+---
+
 # Draw your first chart
 
 The examples use the **v0.5.0 private preview**. If you do not have an archive, [inspect a synthetic candle](index.md#inspect-a-price) directly in your browser.

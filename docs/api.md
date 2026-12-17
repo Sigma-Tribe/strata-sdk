@@ -1,3 +1,8 @@
+---
+title: "StrataChart API reference"
+description: "Look up StrataChart methods for loading trades, seeking through replay, subscribing to a provider, reading snapshots and releasing a chart."
+---
+
 # API reference
 
 Common `StrataChart` operations in v0.5.0. Intervals use whole seconds or minutes, up to one hour. The chart displays UTC.
@@ -37,3 +42,5 @@ Format integer ticks in the current instrument's price grid.
 ## `destroy()`
 
 Release workers and subscriptions when the host unmounts.
+
+See [how to mount a chart](quickstart.md#mount-the-chart), [connect a data provider](providers.md#connect-normalized-trades) or [choose a replay method](performance.md).

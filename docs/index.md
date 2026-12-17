@@ -1,6 +1,11 @@
+---
+title: "Strata Charts SDK guide"
+description: "Explore an interactive footprint chart, read volume at each price and follow a trade from a data feed into a Strata candlestick."
+---
+
 # Strata Charts SDK
 
-Strata shows how much traded at each price inside a candle, which side initiated each trade and when it happened.
+A Strata footprint chart shows how much traded at each price inside a candle, which side initiated each trade and when it happened.
 
 ## Inspect a price
 

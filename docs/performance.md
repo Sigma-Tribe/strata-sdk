@@ -1,3 +1,8 @@
+---
+title: "Chart performance and worker replay"
+description: "Keep market replay responsive in the browser. Choose between synchronous loads, worker replay and live subscriptions, then compare the results."
+---
+
 # Performance
 
 Choose the update path by how data arrives. A historical replay has an end. A subscription keeps receiving new trades while you inspect earlier candles.
