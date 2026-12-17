@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Strata candlesticks. Read executed volume at each price, compare trading patterns and replay synthetic market activity. Includes the Strata charting SDK guide.">
+  <title>Strata — See inside every candle</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./chart.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap navigation">
+    <a class="brand" href="./" aria-label="Strata home"><img width="36" height="36" src="./mark.svg" alt="">STRATA</a>
+    <nav aria-label="Main">
+      <a href="#main" aria-current="page">Overview</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#examples">Examples</a>
+      <a href="./docs/index.html">Documentation</a>
+    </nav>
+    <a class="github" href="https://github.com/Sigma-Tribe/strata-sdk" aria-label="Strata SDK on GitHub">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.26.8-.57v-2.17c-3.23.7-3.92-1.38-3.92-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.75.41-1.27.74-1.56-2.58-.3-5.3-1.29-5.3-5.76 0-1.28.46-2.32 1.2-3.14-.12-.3-.51-1.49.12-3.1 0 0 .98-.32 3.22 1.19a11.2 11.2 0 0 1 5.86 0c2.24-1.51 3.22-1.19 3.22-1.19.63 1.61.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.48-2.72 5.46-5.32 5.75.42.36.79 1.07.79 2.16v3.2c0 .32.2.69.8.57A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>See inside<br>every candle.</h1>
+      <p>Strata is a charting SDK that shows how much traded at each price, which side initiated the trades, and when they happened.</p>
+      <div class="actions">
+        <a class="btn primary" href="./docs/index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Read the docs</a>
+        <a class="btn plain" href="#anatomy">Explore the candle<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <section class="demo" aria-label="Interactive synthetic market chart">
+      <div class="tools">
+        <div class="ticker"><strong id="symbol">ES</strong><span>1m</span><span>Synthetic</span></div>
+        <div class="switch" role="group" aria-label="Candle style">
+          <button type="button" aria-pressed="false" data-mode="classic">Classic</button>
+          <button type="button" aria-pressed="true" data-mode="strata">Strata</button>
+        </div>
+      </div>
+      <div class="graph" id="plot" tabindex="0" role="slider" aria-label="Selected candle, UTC" aria-valuemin="0" aria-valuemax="9" aria-valuenow="5" aria-describedby="hint"></div>
+      <span class="sr" id="hint">Select a candle or use the arrow keys to move one minute. Inspect the selected minute in Anatomy.</span>
+      <div class="legend">
+        <div id="key"><span class="sell">Sell-initiated</span><span class="buy">Buy-initiated</span></div>
+        <button id="replay" type="button"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg><span>Replay</span></button>
+      </div>
+      <noscript>Enable JavaScript to explore the chart, or read the <a href="./docs/index.html">static guide</a>.</noscript>
+    </section>
+  </div>
+  <div class="market-band">
+    <div class="wrap markets" role="group" aria-label="Change chart market">
+      <button type="button" aria-pressed="true" data-market="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5m0 8v5m7-19v3m0 7v7m7-14v6m0 6v5M3 8h4v8H3zM10 5h4v7h-4zM17 11h4v6h-4z"/></svg>Futures</button>
+      <button type="button" aria-pressed="false" data-market="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4m0 16h18M6 14l5-5 4 3 6-7m-5 0h5v5"/></svg>Equities</button>
+      <button type="button" aria-pressed="false" data-market="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h8L21 5M2 6h8l11 13M16 5h5v5"/></svg>Options</button>
+      <button type="button" aria-pressed="false" data-market="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Crypto</button>
+      <button type="button" aria-pressed="false" data-market="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-5m5 5V4m5 12V8m5 8v-3"/></svg>Prediction markets</button>
+    </div>
+  </div>
+  <section class="wrap anatomy" id="anatomy">
+    <div class="explain">
+      <h2>Anatomy of a <br>Strata candle</h2>
+      <p>Select a candle to magnify its volume profile. Follow the same trades through each view below.</p>
+      <div id="chapters">
+        <details name="layers" data-layer="price"><summary>Price and direction</summary><p>The wick spans the low and high. A hollow body closes above its open. A filled body closes below it. A line marks an unchanged close.</p></details>
+        <details name="layers" data-layer="volume" open><summary>Volume at each price</summary><p>Orange bars extend left for sell-initiated trades. Blue bars extend right for buy-initiated trades. Select a row to see the trades behind its totals.</p></details>
+        <details name="layers" data-layer="time"><summary>Timing within the minute</summary><p>Each of the twelve cells covers five seconds. Darker cells carry more volume. Select a cell to see which trades arrived in that part of the minute.</p></details>
+      </div>
+    </div>
+    <div class="inspection">
+      <div class="inspection-heading">
+        <div class="minute">
+          <button type="button" id="prev" aria-label="Previous minute"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <strong id="selected"></strong>
+          <button type="button" id="next" aria-label="Next minute"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <span id="total"></span>
+      </div>
+      <div id="detail"></div>
+      <div id="receipts" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="compare" id="examples">
+    <div class="wrap">
+      <h2>Same prices. Different trades.</h2>
+      <p>All three minutes opened at 1.00, hit 1.06 and 0.98, then closed at 1.04. Look at how much traded at the high.</p>
+      <div class="triptych" id="comparison"></div>
+      <p class="note">Synthetic examples on one volume scale. A diamond marks an unknown initiator.</p>
+    </div>
+  </section>
+  <section class="wrap developer">
+    <h2>Build with Strata</h2>
+    <div><p>The SDK guide walks through your first chart, provider data and corrections that arrive after a candle closes.</p>
+    <a class="btn primary" href="./docs/index.html">Open documentation <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#main"><img width="27" height="27" src="./mark.svg" alt="">STRATA</a><span>Charts SDK v0.5.0 · Private preview</span><a href="./docs/index.html#contract">Trade contract</a><a href="./docs/index.html#api">API reference</a></div></footer>
+</body>
+</html>
