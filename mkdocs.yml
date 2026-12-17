@@ -1,0 +1,62 @@
+site_name: Strata Docs
+site_description: Read a Strata candle and build a chart with the Strata Charts SDK.
+site_url: https://sigma-tribe.github.io/strata-sdk/docs/
+site_dir: dist/docs
+strict: true
+use_directory_urls: true
+exclude_docs: |
+  guide.md
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
+  nav:
+    omitted_files: warn
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  font: false
+  favicon: ../mark.svg
+  logo: ../mark.svg
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+extra:
+  homepage: ../
+  version_label: v0.5.0
+extra_css:
+  - assets/strata.css
+extra_javascript:
+  - assets/strata.js
+plugins:
+  - search:
+      lang: en
+markdown_extensions:
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+nav:
+  - Getting started:
+      - Overview: index.md
+      - Your first chart: quickstart.md
+  - Candles:
+      - Reading a candle: reading.md
+      - Markets and units: markets.md
+      - Replay and corrections: replay.md
+  - Connect data:
+      - Trade contract: contract.md
+      - Provider adapters: providers.md
+  - Reference:
+      - Chart API: api.md
+      - Performance: performance.md

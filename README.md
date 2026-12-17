@@ -4,9 +4,9 @@
 
 <p align="center">
   <a href="https://sigma-tribe.github.io/strata-sdk/">Interactive demo</a> &nbsp; · &nbsp;
-  <a href="./docs/guide.md">SDK guide</a> &nbsp; · &nbsp;
-  <a href="./docs/guide.md#trade-contract">Trade contract</a> &nbsp; · &nbsp;
-  <a href="./docs/guide.md#api-reference">API reference</a>
+  <a href="https://sigma-tribe.github.io/strata-sdk/docs/">Documentation</a> &nbsp; · &nbsp;
+  <a href="./docs/contract.md">Trade contract</a> &nbsp; · &nbsp;
+  <a href="./docs/api.md">API reference</a>
 </p>
 
 **Strata** is a browser charting SDK for inspecting what happened inside a candlestick. Start with the open, high, low and close. Select a price to see the quantity traded on each side, then trace that quantity back to individual executions.
@@ -25,20 +25,30 @@ The ordinary candle looks identical in all three cases. In Strata, the blue prof
 
 ## Run the demo
 
-Open `index.html` directly, or run this from the directory containing the page.
+For the standalone demo, open `index.html` directly. To browse the demo and docs together, [build the site](#build-the-site).
 
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1
-```
-
-Visit [the local demo](http://127.0.0.1:8080/). Choose **Classic** or **Strata**, select a candle with the arrow keys, then open **Anatomy**. Pick a price to see its trades or a five-second interval to see when the volume arrived.
+Choose **Classic** or **Strata**, select a candle with the arrow keys, then open **Anatomy**. Pick a price to see its trades or a five-second interval to see when the volume arrived.
 
 The demo runs entirely in the browser with invented trades for futures, equities, options, crypto and prediction markets. It needs no provider account or SDK installation.
 
 ## Build with Strata
 
-The [quickstart](./docs/guide.md#draw-your-first-chart) covers the v0.5.0 private preview. The SDK archive is supplied separately. This site includes the guide and a standalone illustration.
+The [quickstart](./docs/quickstart.md) covers the v0.5.0 private preview. The SDK archive is supplied separately. This site includes the guide and a standalone illustration.
 
-- [Read a candle](./docs/guide.md#reading-a-candle) and distinguish executions from displayed size.
-- [Replay a correction](./docs/guide.md#replay-and-corrections) and recover the view before the revision arrived.
-- [Connect a provider](./docs/guide.md#provider-adapters) using the Databento, Kraken, Kalshi or Coinbase inputs.
+- [Read a candle](./docs/reading.md) and distinguish executions from displayed size.
+- [Replay a correction](./docs/replay.md) and recover the view before the revision arrived.
+- [Connect a provider](./docs/providers.md) using the Databento, Kraken, Kalshi or Coinbase inputs.
+
+## Build the site
+
+Edit chapters in [docs](./docs/) and navigation in [mkdocs.yml](./mkdocs.yml). Use Python 3.12 to build the demo and the Material for MkDocs guide together.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+python build.py
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open the [local demo](http://127.0.0.1:8080/) or [local docs](http://127.0.0.1:8080/docs/). The Pages workflow checks pull requests and publishes the contents of `dist/` from `main`.
